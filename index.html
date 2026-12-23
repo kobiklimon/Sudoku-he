@@ -20,7 +20,7 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* לוח הסודוקו הראשי - מסגרת חיצונית שחורה ועבה */
+        /* לוח הסודוקו הראשי */
         .sudoku-grid {
             display: grid;
             grid-template-columns: repeat(9, 1fr);
@@ -31,7 +31,6 @@
             background-color: #ffffff;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
             margin: 0 auto;
-            /* כיווניות LTR פנימית ללוח כדי שקווי הגבולות יעבדו באופן סימטרי ומדויק */
             direction: ltr;
         }
 
@@ -49,14 +48,13 @@
             box-sizing: border-box;
         }
 
-        /* קווים עבים שחורים להפרדה בין תתי-הריבועים (3x3) */
+        /* גבולות עבים להפרדה בין בלוקים של 3x3 */
         .sudoku-cell.border-right-thick {
             border-right: 3px solid #000000;
         }
         .sudoku-cell.border-bottom-thick {
             border-bottom: 3px solid #000000;
         }
-        /* הסרת גבול כפול בקצה הימני והתחתון */
         .sudoku-cell.no-border-right {
             border-right: none;
         }
@@ -64,7 +62,7 @@
             border-bottom: none;
         }
 
-        /* עיצוב שדה הקלט בתוך כל תא */
+        /* שדה קלט בתוך תא */
         .sudoku-input {
             width: 100%;
             height: 100%;
@@ -83,7 +81,7 @@
             caret-color: #15803d;
         }
 
-        /* מספר קבוע שמגיע עם הפאזל (שחור, מודגש, לא ניתן לעריכה) */
+        /* מספר מקור קבוע (שחור) */
         .sudoku-input.clue {
             color: #000000;
             font-weight: 800;
@@ -92,7 +90,7 @@
             background-color: #f8fafc;
         }
 
-        /* מספר שהוכנס ידנית על ידי המשתמש (ירוק בולט וברור) */
+        /* קלט ידני (ירוק) */
         .sudoku-input.user-input {
             color: #15803d;
             font-weight: 700;
@@ -100,13 +98,12 @@
             background-color: #ffffff;
         }
 
-        /* הדגשה עדינה בעת פוקוס על תא פתוח */
         .sudoku-input.user-input:focus {
             background-color: #f0fdf4;
             box-shadow: inset 0 0 0 2px #16a34a;
         }
 
-        /* מספר שגוי לאחר בדיקת תוצאות (אדום בולט עם רקע ורדרד עדין) */
+        /* שגיאה לאחר בדיקה (אדום) */
         .sudoku-input.user-input.error {
             color: #dc2626;
             background-color: #fef2f2;
@@ -118,7 +115,7 @@
             box-shadow: inset 0 0 0 2px #dc2626;
         }
 
-        /* מספר שנוסף כרמז לאחר מענה נכון על שאלת חלל (סגול בולט ונעול לעריכה) */
+        /* רמז שנענה נכון (סגול ונעול) */
         .sudoku-input.hint {
             color: #7c3aed;
             font-weight: 800;
@@ -127,12 +124,11 @@
             background-color: #f5f3ff;
         }
 
-        /* כותרת הדפסה מוסתרת במסך רגיל */
         .print-only {
             display: none;
         }
 
-        /* התאמות מיוחדות להדפסה */
+        /* התאמות להדפסה */
         @media print {
             @page {
                 size: A4 portrait;
@@ -147,12 +143,10 @@
                 print-color-adjust: exact !important;
             }
 
-            /* הסתרת ממשק הבקרה והכפתורים בהדפסה */
             .no-print {
                 display: none !important;
             }
 
-            /* הצגת כותרת ההדפסה */
             .print-only {
                 display: block !important;
             }
@@ -195,22 +189,18 @@
                 border-bottom: none !important;
             }
 
-            /* שמירה על סכמת הצבעים הברורה גם בהדפסה */
             .sudoku-input.clue {
                 color: #000000 !important;
                 background-color: #ffffff !important;
             }
-
             .sudoku-input.user-input {
                 color: #15803d !important;
                 background-color: #ffffff !important;
             }
-
             .sudoku-input.user-input.error {
                 color: #dc2626 !important;
                 background-color: #fef2f2 !important;
             }
-
             .sudoku-input.hint {
                 color: #7c3aed !important;
                 background-color: #f5f3ff !important;
@@ -220,18 +210,16 @@
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6">
     <main class="w-full max-w-xl bg-white rounded-2xl shadow-lg border border-slate-200 p-4 sm:p-6 print-wrapper">
-        <!-- כותרת לתצוגה על המסך -->
         <header class="text-center mb-4 no-print">
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">מחולל סודוקו</h1>
         </header>
 
-        <!-- כותרת לתצוגת הדפסה בלבד -->
         <div class="print-only text-center mb-6">
             <h1 class="text-3xl font-extrabold text-black mb-1">סודוקו</h1>
             <p id="print-difficulty-label" class="text-lg font-medium text-slate-800">רמת קושי: בינוני</p>
         </div>
 
-        <!-- פס בקרה: בחירת רמת קושי וכפתורי פעולה -->
+        <!-- פס בקרה -->
         <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-4 no-print">
             <div class="flex items-center gap-2">
                 <label for="difficulty" class="text-sm sm:text-base font-medium text-slate-700">רמה:</label>
@@ -264,15 +252,13 @@
             </button>
         </div>
 
-        <!-- אזור הודעות חיווי למשתמש -->
+        <!-- חיווי סטטוס -->
         <div id="status-message" class="hidden mb-4 px-4 py-2.5 rounded-xl text-center text-sm sm:text-base font-semibold no-print" role="status" aria-live="polite"></div>
 
-        <!-- אזור לוח הסודוקו -->
-        <div id="sudoku-board" class="sudoku-grid" role="grid" aria-label="לוח סודוקו 9 על 9">
-            <!-- התאים נוצרים באופן דינמי באמצעות JavaScript -->
-        </div>
+        <!-- לוח הסודוקו -->
+        <div id="sudoku-board" class="sudoku-grid" role="grid" aria-label="לוח סודוקו 9 על 9"></div>
 
-        <!-- מקרא צבעים מלא לתצוגה רגילה -->
+        <!-- מקרא צבעים -->
         <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-700 no-print">
             <div class="flex items-center gap-1.5">
                 <span class="w-3 h-3 rounded-full bg-black inline-block"></span>
@@ -293,11 +279,14 @@
         </div>
     </main>
 
-    <!-- חלון מודאלי לשאלת חלל לקבלת רמז -->
-    <div id="quiz-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+    <!-- מודאל שאלת טריוויה (חלל ודינוזאורים) -->
+    <div id="quiz-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="quiz-question">
         <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-5 sm:p-6">
-            <div class="flex items-center justify-between mb-3">
-                <h2 id="quiz-title" class="text-lg sm:text-xl font-extrabold text-violet-700">שאלת חלל לקבלת רמז 🚀</h2>
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-lg sm:text-xl font-extrabold text-violet-700">שאלה לקבלת רמז</h2>
+                    <span id="quiz-topic" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">חלל</span>
+                </div>
                 <button id="close-modal-btn" type="button" aria-label="סגירת חלון" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -308,108 +297,42 @@
 
             <p id="quiz-question" class="text-base sm:text-lg font-bold text-slate-900 mb-4 leading-snug"></p>
 
-            <div id="quiz-options" class="grid grid-cols-1 gap-2.5">
-                <!-- כפתורי התשובות נוצרים דינמית -->
-            </div>
+            <div id="quiz-options" class="grid grid-cols-1 gap-2.5"></div>
 
             <div id="quiz-feedback" class="hidden mt-4 px-3.5 py-2.5 rounded-xl text-center text-sm sm:text-base font-bold"></div>
         </div>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // מיפוי רמות הקושי למספר התאים הריקים ולשם בעברית
+        (function () {
             const DIFFICULTY_CONFIG = {
                 easy: { emptyCells: 35, label: 'קל' },
                 medium: { emptyCells: 46, label: 'בינוני' },
                 hard: { emptyCells: 54, label: 'קשה' }
             };
 
-            // מאגר שאלות אמריקאיות בנושא החלל (16 שאלות מגוונות ומדויקות)
-            const SPACE_QUESTIONS = [
-                {
-                    question: 'איזה כוכב לכת הוא הקרוב ביותר לשמש?',
-                    options: ['נוגה', 'כוכב חמה (מרקורי)', 'מאדים', 'כדור הארץ'],
-                    correct: 1
-                },
-                {
-                    question: 'איזה כוכב לכת הוא הגדול ביותר במערכת השמש?',
-                    options: ['שבתאי', 'אורנוס', 'צדק', 'נפטון'],
-                    correct: 2
-                },
-                {
-                    question: 'מהו שמה של הגלקסיה שבה נמצאת מערכת השמש?',
-                    options: ['אנדרומדה', 'שביל החלב', 'המשולש', 'כובע סומבררו'],
-                    correct: 1
-                },
-                {
-                    question: 'מי היה האדם הראשון שצעד על הירח?',
-                    options: ['יורי גגארין', 'באז אולדרין', 'ניל ארמסטרונג', 'מייקל קולינס'],
-                    correct: 2
-                },
-                {
-                    question: 'באיזה כוכב לכת נמצאת הסופה המפורסמת "הכתם האדום הגדול"?',
-                    options: ['מאדים', 'צדק', 'שבתאי', 'נפטון'],
-                    correct: 1
-                },
-                {
-                    question: 'איזה כוכב לכת מכונה "כוכב הלכת האדום"?',
-                    options: ['נוגה', 'כוכב חמה', 'מאדים', 'צדק'],
-                    correct: 2
-                },
-                {
-                    question: 'מהו הירח הגדול ביותר של כוכב הלכת שבתאי?',
-                    options: ['אירופה', 'גנימד', 'טיטאן', 'פובוס'],
-                    correct: 2
-                },
-                {
-                    question: 'איזה טלסקופ חלל שוגר בשנת 2021 כמחליף העיקרי של האבל לצפייה באינפרא-אדום?',
-                    options: ['קפלר', 'ג׳יימס ווב', 'ספיצר', 'צ׳נדרה'],
-                    correct: 1
-                },
-                {
-                    question: 'כמה זמן לוקח לאור השמש להגיע אל כדור הארץ (בקירוב)?',
-                    options: ['8 שניות', '8 דקות', '80 דקות', '8 שעות'],
-                    correct: 1
-                },
-                {
-                    question: 'מהו הכוכב הקרוב ביותר לכדור הארץ מלבד השמש?',
-                    options: ['סיריוס', 'ביטלג׳וס', 'פרוקסימה קנטאורי', 'וגה'],
-                    correct: 2
-                },
-                {
-                    question: 'איזה כוכב לכת הוא החם ביותר במערכת השמש בגלל אפקט חממה קיצוני?',
-                    options: ['כוכב חמה', 'נוגה', 'מאדים', 'צדק'],
-                    correct: 1
-                },
-                {
-                    question: 'באיזו שנה הושקה תוכנית אפולו 11 שבה נחת האדם הראשון על הירח?',
-                    options: ['1961', '1965', '1969', '1972'],
-                    correct: 2
-                },
-                {
-                    question: 'איזה כוכב לכת מאופיין במערכת טבעות רחבה, בהירה ובולטת במיוחד?',
-                    options: ['צדק', 'שבתאי', 'מאדים', 'נוגה'],
-                    correct: 1
-                },
-                {
-                    question: 'מהו שמו של הגז המרכזי שמרכיב את השמש?',
-                    options: ['חמצן', 'חנקן', 'מימן', 'פחמן דו-חמצני'],
-                    correct: 2
-                },
-                {
-                    question: 'מהו שמו של ההר הגבוה ביותר הידוע במערכת השמש (נמצא על מאדים)?',
-                    options: ['אוורסט', 'אולימפוס מונס', 'מאקסוול מונטס', 'מאונה קאה'],
-                    correct: 1
-                },
-                {
-                    question: 'איזו חללית היא העצם מעשה ידי אדם הרחוק ביותר מכדור הארץ?',
-                    options: ['וויאג׳ר 1', 'ניו הורייזונס', 'אפולו 13', 'קאסיני'],
-                    correct: 0
-                }
+            const TRIVIA_BANK = [
+                // שאלות חלל
+                { topic: 'חלל', badgeClass: 'bg-sky-100 text-sky-800', question: 'איזה כוכב לכת הוא הקרוב ביותר לשמש?', options: ['נוגה', 'כוכב חמה (מרקורי)', 'מאדים', 'כדור הארץ'], correct: 1 },
+                { topic: 'חלל', badgeClass: 'bg-sky-100 text-sky-800', question: 'איזה כוכב לכת הוא הגדול ביותר במערכת השמש?', options: ['שבתאי', 'אורנוס', 'צדק', 'נפטון'], correct: 2 },
+                { topic: 'חלל', badgeClass: 'bg-sky-100 text-sky-800', question: 'מהו שמה של הגלקסיה שבה נמצאת מערכת השמש?', options: ['אנדרומדה', 'שביל החלב', 'המשולש', 'כובע סומבררו'], correct: 1 },
+                { topic: 'חלל', badgeClass: 'bg-sky-100 text-sky-800', question: 'מי היה האדם הראשון שצעד על הירח?', options: ['יורי גגארין', 'באז אולדרין', 'ניל ארמסטרונג', 'מייקל קולינס'], correct: 2 },
+                { topic: 'חלל', badgeClass: 'bg-sky-100 text-sky-800', question: 'באיזה כוכב לכת נמצאת הסופה "הכתם האדום הגדול"?', options: ['מאדים', 'צדק', 'שבתאי', 'נפטון'], correct: 1 },
+                { topic: 'חלל', badgeClass: 'bg-sky-100 text-sky-800', question: 'איזה טלסקופ חלל שוגר בשנת 2021 לצפייה באינפרא-אדום?', options: ['קפלר', 'ג׳יימס ווב', 'ספיצר', 'צ׳נדרה'], correct: 1 },
+                { topic: 'חלל', badgeClass: 'bg-sky-100 text-sky-800', question: 'כמה זמן לוקח לאור השמש להגיע לכדור הארץ בקירוב?', options: ['8 שניות', '8 דקות', '80 דקות', '8 שעות'], correct: 1 },
+                { topic: 'חלל', badgeClass: 'bg-sky-100 text-sky-800', question: 'מהו הירח הגדול ביותר של שבתאי?', options: ['אירופה', 'גנימד', 'טיטאן', 'פובוס'], correct: 2 },
+
+                // שאלות דינוזאורים
+                { topic: 'דינוזאורים', badgeClass: 'bg-emerald-100 text-emerald-800', question: 'מה פירוש השם "דינוזאור" ביוונית עתיקה?', options: ['דרקון ענק', 'לטאה איומה', 'חיה קדומה', 'שן חדה'], correct: 1 },
+                { topic: 'דינוזאורים', badgeClass: 'bg-emerald-100 text-emerald-800', question: 'לאיזה דינוזאור היו שלוש קרניים ועטרה גדולה בראש?', options: ['סטגוזאורוס', 'טריצרטופס', 'ברכיוזאורוס', 'וולוצירפטור'], correct: 1 },
+                { topic: 'דינוזאורים', badgeClass: 'bg-emerald-100 text-emerald-800', question: 'לפני כמה שנים בקירוב נכחדו הדינוזאורים שאינם עופות?', options: ['6 מיליון', '66 מיליון', '250 מיליון', '500 מיליון'], correct: 1 },
+                { topic: 'דינוזאורים', badgeClass: 'bg-emerald-100 text-emerald-800', question: 'איזה דינוזאור ידוע בלוחות העצם לאורך הגב ובקוצים בזנב?', options: ['סטגוזאורוס', 'דיפלודוקוס', 'אנקילוזאורוס', 'איגואנודון'], correct: 0 },
+                { topic: 'דינוזאורים', badgeClass: 'bg-emerald-100 text-emerald-800', question: 'איזה בעל חיים מודרני הוא הצאצא הישיר של הדינוזאורים?', options: ['תנינים', 'לטאות', 'ציפורים (עופות)', 'צבים'], correct: 2 },
+                { topic: 'דינוזאורים', badgeClass: 'bg-emerald-100 text-emerald-800', question: 'לאיזה דינוזאור משוריין הייתה "אלה" כבדה בקצה הזנב?', options: ['אנקילוזאורוס', 'טירנוזאורוס', 'ספינוזאורוס', 'פכיצפלוזאורוס'], correct: 0 },
+                { topic: 'דינוזאורים', badgeClass: 'bg-emerald-100 text-emerald-800', question: 'מה מאפיין את הספינוזאורוס במיוחד?', options: ['כנפיים ענקיות', 'מפרש גדול על הגב', 'שני זנבות', 'צוואר קצר בלי שיניים'], correct: 1 },
+                { topic: 'דינוזאורים', badgeClass: 'bg-emerald-100 text-emerald-800', question: 'איך נקרא מדען החוקר מאובנים של דינוזאורים?', options: ['אסטרונום', 'פלאונטולוג', 'גיאולוג', 'בוטנאי'], correct: 1 }
             ];
 
-            // הפניות לאלמנטים בדף
             const boardElement = document.getElementById('sudoku-board');
             const difficultySelect = document.getElementById('difficulty');
             const generateBtn = document.getElementById('generate-btn');
@@ -421,6 +344,7 @@
 
             const quizModal = document.getElementById('quiz-modal');
             const closeModalBtn = document.getElementById('close-modal-btn');
+            const quizTopicEl = document.getElementById('quiz-topic');
             const quizQuestionEl = document.getElementById('quiz-question');
             const quizOptionsEl = document.getElementById('quiz-options');
             const quizFeedbackEl = document.getElementById('quiz-feedback');
@@ -431,9 +355,6 @@
             let quizTimer = null;
             let isQuizLocked = false;
 
-            /**
-             * ערבוב מערך באלגוריתם Fisher-Yates ליצירת אקראיות מלאה
-             */
             function shuffle(array) {
                 const arr = [...array];
                 for (let i = arr.length - 1; i > 0; i--) {
@@ -443,9 +364,6 @@
                 return arr;
             }
 
-            /**
-             * הצגת הודעת חיווי כללית מעל הלוח
-             */
             function showStatus(text, type = 'info') {
                 statusMessage.textContent = text;
                 statusMessage.className = 'mb-4 px-4 py-2.5 rounded-xl text-center text-sm sm:text-base font-semibold no-print';
@@ -460,38 +378,25 @@
                 }
             }
 
-            /**
-             * ניקוי הודעת החיווי
-             */
             function clearStatus() {
                 statusMessage.classList.add('hidden');
                 statusMessage.textContent = '';
             }
 
-            /**
-             * בדיקה האם ניתן למקם מספר במיקום (row, col) בהתאם לחוקי הסודוקו
-             */
             function isValid(board, row, col, num) {
                 for (let i = 0; i < 9; i++) {
-                    if (board[row][i] === num || board[i][col] === num) {
-                        return false;
-                    }
+                    if (board[row][i] === num || board[i][col] === num) return false;
                 }
                 const startRow = Math.floor(row / 3) * 3;
                 const startCol = Math.floor(col / 3) * 3;
                 for (let r = 0; r < 3; r++) {
                     for (let c = 0; c < 3; c++) {
-                        if (board[startRow + r][startCol + c] === num) {
-                            return false;
-                        }
+                        if (board[startRow + r][startCol + c] === num) return false;
                     }
                 }
                 return true;
             }
 
-            /**
-             * מילוי הלוח בפתרון סודוקו מלא ותקין באמצעות Backtracking
-             */
             function fillBoard(board) {
                 for (let row = 0; row < 9; row++) {
                     for (let col = 0; col < 9; col++) {
@@ -500,9 +405,7 @@
                             for (const num of numbers) {
                                 if (isValid(board, row, col, num)) {
                                     board[row][col] = num;
-                                    if (fillBoard(board)) {
-                                        return true;
-                                    }
+                                    if (fillBoard(board)) return true;
                                     board[row][col] = 0;
                                 }
                             }
@@ -513,35 +416,26 @@
                 return true;
             }
 
-            /**
-             * יצירת פאזל סודוקו חדש לפי רמת הקושי הנבחרת (שומרת גם את הפתרון המלא)
-             */
             function generatePuzzle(difficultyKey) {
                 const solution = Array.from({ length: 9 }, () => Array(9).fill(0));
                 fillBoard(solution);
 
-                const puzzle = solution.map(row => [...row]);
+                const puzzle = solution.map((row) => [...row]);
                 const emptyTarget = DIFFICULTY_CONFIG[difficultyKey]?.emptyCells ?? 46;
                 const positions = [];
-
                 for (let r = 0; r < 9; r++) {
                     for (let c = 0; c < 9; c++) {
                         positions.push([r, c]);
                     }
                 }
-
                 const shuffledPositions = shuffle(positions);
                 for (let i = 0; i < emptyTarget; i++) {
                     const [r, c] = shuffledPositions[i];
                     puzzle[r][c] = 0;
                 }
-
                 return { puzzle, solution };
             }
 
-            /**
-             * ניווט נוח בין תאים פתוחים באמצעות מקשי החיצים
-             */
             function moveFocus(row, col, key) {
                 let nr = row;
                 let nc = col;
@@ -560,9 +454,6 @@
                 }
             }
 
-            /**
-             * רינדור לוח הסודוקו לדף ה-HTML
-             */
             function renderBoard(board) {
                 boardElement.innerHTML = '';
                 inputMatrix = Array.from({ length: 9 }, () => Array(9).fill(null));
@@ -571,8 +462,6 @@
                     for (let c = 0; c < 9; c++) {
                         const cell = document.createElement('div');
                         cell.classList.add('sudoku-cell');
-
-                        // גבולות עבים בין תתי-הריבועים (3x3)
                         if (c === 2 || c === 5) cell.classList.add('border-right-thick');
                         if (r === 2 || r === 5) cell.classList.add('border-bottom-thick');
                         if (c === 8) cell.classList.add('no-border-right');
@@ -583,34 +472,30 @@
                         input.classList.add('sudoku-input');
                         input.setAttribute('aria-label', `שורה ${r + 1}, עמודה ${c + 1}`);
                         input.setAttribute('autocomplete', 'off');
-                        input.dataset.row = String(r);
-                        input.dataset.col = String(c);
 
                         const value = board[r][c];
-
                         if (value !== 0) {
-                            // תא קבוע (שחור ומודגש)
                             input.value = String(value);
                             input.readOnly = true;
                             input.classList.add('clue');
                             input.setAttribute('tabindex', '-1');
                         } else {
-                            // תא פתוח לעריכה (ירוק בולט)
                             input.classList.add('user-input');
                             input.setAttribute('inputmode', 'numeric');
-                            input.setAttribute('pattern', '[0-9]*');
-                            input.setAttribute('maxlength', '2');
+                            input.setAttribute('pattern', '[1-9]*');
+                            input.setAttribute('maxlength', '1');
 
                             input.addEventListener('keydown', (e) => {
                                 if (input.readOnly) return;
-
                                 if (e.key >= '1' && e.key <= '9') {
                                     e.preventDefault();
                                     input.value = e.key;
                                     input.classList.remove('error');
+                                    clearStatus();
                                 } else if (e.key === 'Backspace' || e.key === 'Delete') {
                                     input.value = '';
                                     input.classList.remove('error');
+                                    clearStatus();
                                 } else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
                                     e.preventDefault();
                                     moveFocus(r, c, e.key);
@@ -622,6 +507,7 @@
                                 const digitsOnly = input.value.replace(/[^1-9]/g, '');
                                 input.value = digitsOnly.length > 0 ? digitsOnly.slice(-1) : '';
                                 input.classList.remove('error');
+                                clearStatus();
                             });
                         }
 
@@ -632,23 +518,18 @@
                 }
             }
 
-            /**
-             * בדיקת תוצאות הלוח
-             */
             function checkResults() {
                 let emptyCount = 0;
                 let wrongCount = 0;
 
                 for (let r = 0; r < 9; r++) {
                     for (let c = 0; c < 9; c++) {
-                        if (inputMatrix[r][c].value === '') {
-                            emptyCount++;
-                        }
+                        if (inputMatrix[r][c].value === '') emptyCount++;
                     }
                 }
 
                 if (emptyCount > 0) {
-                    showStatus(`עדיין צריך למלא את כל השדות (נותרו ${emptyCount} תאים ריקים).`, 'info');
+                    showStatus(`יש למלא את כל השדות לפני הבדיקה (נותרו ${emptyCount} תאים ריקים).`, 'info');
                     return;
                 }
 
@@ -667,26 +548,19 @@
                 }
 
                 if (wrongCount === 0) {
-                    showStatus('כל הכבוד! פתרת את הסודוקו נכון! 🎉', 'success');
+                    showStatus('כל הכבוד! פתרת את הסודוקו נכון!', 'success');
                 } else {
-                    showStatus(`נמצאו ${wrongCount} שגיאות (מסומנות באדום). תקן אותן ונסה לבדוק שוב.`, 'error');
+                    showStatus(`נמצאו ${wrongCount} שגיאות (מסומנות באדום). תקן אותן ונסה שוב.`, 'error');
                 }
             }
 
-            /**
-             * שליפת שאלת חלל אקראית ללא חזרה עד שכל המאגר נוצל
-             */
-            function getNextSpaceQuestion() {
+            function getNextTriviaQuestion() {
                 if (remainingQuestionIndices.length === 0) {
-                    remainingQuestionIndices = shuffle(SPACE_QUESTIONS.map((_, idx) => idx));
+                    remainingQuestionIndices = shuffle(TRIVIA_BANK.map((_, idx) => idx));
                 }
-                const nextIdx = remainingQuestionIndices.pop();
-                return SPACE_QUESTIONS[nextIdx];
+                return TRIVIA_BANK[remainingQuestionIndices.pop()];
             }
 
-            /**
-             * מציאת תאים זמינים לקבלת רמז (עדיפות לתאים ריקים, ואחריהם שגויים)
-             */
             function getAvailableHintCells() {
                 const emptyCells = [];
                 const wrongCells = [];
@@ -703,19 +577,17 @@
                         }
                     }
                 }
-
                 return emptyCells.length > 0 ? emptyCells : wrongCells;
             }
 
-            /**
-             * הצגת שאלת חלל בתוך החלון המודאלי
-             */
-            function renderSpaceQuestion() {
+            function renderTriviaQuestion() {
                 isQuizLocked = false;
                 quizFeedbackEl.classList.add('hidden');
                 quizFeedbackEl.textContent = '';
 
-                const q = getNextSpaceQuestion();
+                const q = getNextTriviaQuestion();
+                quizTopicEl.textContent = q.topic;
+                quizTopicEl.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${q.badgeClass}`;
                 quizQuestionEl.textContent = q.question;
                 quizOptionsEl.innerHTML = '';
 
@@ -724,22 +596,16 @@
                     btn.type = 'button';
                     btn.textContent = optText;
                     btn.className = 'w-full text-right px-4 py-3 bg-slate-50 hover:bg-violet-50 border border-slate-300 hover:border-violet-400 rounded-xl font-medium text-slate-900 transition-colors cursor-pointer text-sm sm:text-base';
-
                     btn.addEventListener('click', () => handleQuizAnswer(index === q.correct, btn));
                     quizOptionsEl.appendChild(btn);
                 });
             }
 
-            /**
-             * טיפול בבחירת תשובה בשאלת החלל
-             */
             function handleQuizAnswer(isCorrect, clickedBtn) {
                 if (isQuizLocked) return;
                 isQuizLocked = true;
 
-                const allBtns = quizOptionsEl.querySelectorAll('button');
-                allBtns.forEach(b => { b.disabled = true; });
-
+                quizOptionsEl.querySelectorAll('button').forEach((b) => { b.disabled = true; });
                 quizFeedbackEl.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'border-red-300', 'bg-green-100', 'text-green-800', 'border-green-300');
                 quizFeedbackEl.classList.add('border');
 
@@ -747,34 +613,30 @@
                     clickedBtn.classList.remove('bg-slate-50', 'border-slate-300');
                     clickedBtn.classList.add('bg-green-100', 'border-green-500', 'text-green-900', 'font-bold');
                     quizFeedbackEl.classList.add('bg-green-100', 'text-green-800', 'border-green-300');
-                    quizFeedbackEl.textContent = 'כל הכבוד! תשובה נכונה — הנה רמז ללוח ✨';
+                    quizFeedbackEl.textContent = 'תשובה נכונה! מוסיף רמז בסגול...';
 
                     quizTimer = setTimeout(() => {
                         closeQuizModal();
                         applyHintToBoard();
-                    }, 1000);
+                    }, 950);
                 } else {
                     clickedBtn.classList.remove('bg-slate-50', 'border-slate-300');
                     clickedBtn.classList.add('bg-red-100', 'border-red-500', 'text-red-900', 'font-bold');
                     quizFeedbackEl.classList.add('bg-red-100', 'text-red-800', 'border-red-300');
-                    quizFeedbackEl.textContent = 'תשובה שגויה, נסה שאלה חדשה...';
+                    quizFeedbackEl.textContent = 'תשובה שגויה — מחליף שאלה...';
 
                     quizTimer = setTimeout(() => {
-                        renderSpaceQuestion();
-                    }, 1200);
+                        renderTriviaQuestion();
+                    }, 1100);
                 }
             }
 
-            /**
-             * הוספת מספר נכון בצבע סגול ונעילתו לעריכה
-             */
             function applyHintToBoard() {
                 const candidates = getAvailableHintCells();
                 if (candidates.length === 0) {
-                    showStatus('הלוח כבר מלא ונכון — אין עוד רמזים להוסיף!', 'success');
+                    showStatus('הלוח כבר מלא ונכון!', 'success');
                     return;
                 }
-
                 const [r, c] = candidates[Math.floor(Math.random() * candidates.length)];
                 const input = inputMatrix[r][c];
                 input.value = String(currentSolution[r][c]);
@@ -782,21 +644,19 @@
                 input.classList.remove('user-input', 'error');
                 input.classList.add('hint');
                 input.setAttribute('tabindex', '-1');
-
-                showStatus(`נוסף רמז בסגול בשורה ${r + 1}, עמודה ${c + 1}!`, 'hint');
+                showStatus(`נוסף רמז בסגול בשורה ${r + 1}, עמודה ${c + 1}.`, 'hint');
             }
 
             function openQuizModal() {
-                const candidates = getAvailableHintCells();
-                if (candidates.length === 0) {
-                    showStatus('הלוח כבר מלא — אין עוד תאים לקבלת רמז.', 'info');
+                if (getAvailableHintCells().length === 0) {
+                    showStatus('אין צורך ברמז — כל התאים כבר נכונים.', 'success');
                     return;
                 }
                 if (quizTimer) {
                     clearTimeout(quizTimer);
                     quizTimer = null;
                 }
-                renderSpaceQuestion();
+                renderTriviaQuestion();
                 quizModal.classList.remove('hidden');
             }
 
@@ -808,16 +668,12 @@
                 quizModal.classList.add('hidden');
             }
 
-            /**
-             * עדכון כותרת ההדפסה, איפוס הודעות ויצירת לוח חדש
-             */
             function createNewGame() {
                 const selectedDifficulty = difficultySelect.value;
                 const difficultyLabel = DIFFICULTY_CONFIG[selectedDifficulty]?.label ?? 'בינוני';
                 if (printDifficultyLabel) {
                     printDifficultyLabel.textContent = `רמת קושי: ${difficultyLabel}`;
                 }
-
                 closeQuizModal();
                 clearStatus();
                 const { puzzle, solution } = generatePuzzle(selectedDifficulty);
@@ -825,7 +681,6 @@
                 renderBoard(puzzle);
             }
 
-            // האזנה לכל הכפתורים והאירועים
             generateBtn.addEventListener('click', createNewGame);
             checkBtn.addEventListener('click', checkResults);
             hintBtn.addEventListener('click', openQuizModal);
@@ -833,13 +688,26 @@
             quizModal.addEventListener('click', (e) => {
                 if (e.target === quizModal) closeQuizModal();
             });
-            printBtn.addEventListener('click', () => {
-                window.print();
+            printBtn.addEventListener('click', () => window.print());
+
+            window.addEventListener('error', (event) => {
+                showStatus('שגיאת סקריפט: ' + (event.message || 'לא ניתן לאתחל את הלוח'), 'error');
             });
 
-            // יצירת לוח סודוקו ראשוני אוטומטית בעת טעינת העמוד
-            createNewGame();
-        });
+            function safeInit() {
+                try {
+                    createNewGame();
+                } catch (err) {
+                    showStatus('שגיאה בטעינת הלוח: ' + (err && err.message ? err.message : err), 'error');
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', safeInit);
+            } else {
+                safeInit();
+            }
+        })();
     </script>
 </body>
 </html>
